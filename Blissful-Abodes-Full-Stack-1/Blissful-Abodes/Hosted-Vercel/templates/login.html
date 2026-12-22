@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block main %}
+<section class="wrap narrow"><div class="panel"><small>GUEST ACCOUNT</small><h2 id="title">Welcome back</h2>
+<form id="auth"><label hidden>Full name<input name="name" maxlength="80" autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password<input type="password" name="password" required minlength="9" maxlength="128" placeholder="Enter your password" autocomplete="current-password"></label>
+<button id="submit">Sign in</button></form><button class="link" id="toggle">Create an account</button>
+{% if otp %}
+<button class="link" id="reset">Forgot password?</button>
+<form id="verify" hidden>
+<p id="destination"></p>
+<label>6-digit email code<input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" required></label>
+<label hidden>Choose a new password<input type="password" name="new_password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="At least 10 characters" disabled></label>
+<button>Verify and continue</button>
+<button class="link" type="button" id="again">Start over or request a new code</button>
+</form>
+{% endif %}
+{% if local %}<hr><p>Explore the local demo as</p><div class="line">{% for r in ['guest','staff','admin'] %}<button class="outline" data-demo="{{r}}">{{r|title}}</button>{% endfor %}</div>{% endif %}</div></section>
+{% endblock %}

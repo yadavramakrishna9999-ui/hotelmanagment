@@ -1,0 +1,71 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Optional dedicated EC2 web host for Blissful Abodes; connect existing lab networking and the runtime instance profile. Launch only within approved sandbox budget.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+  PublicSubnetId:
+    Type: AWS::EC2::Subnet::Id
+  ImageId:
+    Type: AWS::EC2::Image::Id
+    Description: Approved Ubuntu 24.04 x86_64 AMI for this region.
+  OperatorCidr:
+    Type: String
+    AllowedPattern: '^([0-9]{1,3}\.){3}[0-9]{1,3}/32$'
+    Description: Operator public IPv4 address with /32.
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+  RuntimeProfile:
+    Type: String
+    Description: InstanceProfile output from deploy/stack.yaml.
+  InstanceType:
+    Type: String
+    Default: t3.micro
+Resources:
+  WebSecurity:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Allow public HTTPS and operator SSH only.
+        must: Do not expose Flask port 5000 or broaden SSH access.
+    Properties:
+      GroupDescription: Blissful Abodes HTTPS and restricted operator SSH
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref OperatorCidr}
+        - {IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0}
+        - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}
+  WebHost:
+    Type: AWS::EC2::Instance
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Dedicated host for Caddy, Gunicorn and the Flask backend.
+        must: Attach scoped profile, require IMDSv2 and encrypt disk.
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      IamInstanceProfile: !Ref RuntimeProfile
+      MetadataOptions:
+        HttpEndpoint: enabled
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+      NetworkInterfaces:
+        - DeviceIndex: '0'
+          SubnetId: !Ref PublicSubnetId
+          GroupSet: [!Ref WebSecurity]
+          AssociatePublicIpAddress: true
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            Encrypted: true
+            VolumeType: gp3
+            VolumeSize: 12
+            DeleteOnTermination: true
+      Tags:
+        - {Key: Name, Value: !Sub '${AWS::StackName}-web'}
+Outputs:
+  InstanceId: {Value: !Ref WebHost}
+  PublicIp: {Value: !GetAtt WebHost.PublicIp}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Blissful Abodes
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bliss
+WorkingDirectory=/opt/bliss
+EnvironmentFile=/etc/bliss.conf
+Environment=MODE=aws
+StateDirectory=bliss
+ExecStart=/opt/bliss/.venv/bin/gunicorn --workers 1 --threads 6 --timeout 60 --bind 127.0.0.1:5000 app:app
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

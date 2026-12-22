@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block main %}
+<section class="wrap narrow"><div class="panel"><small>GUEST ACCOUNT</small><h2 id="title">Welcome back</h2>
+<form id="auth"><label hidden>Full name<input name="name" maxlength="80" autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password<input type="password" name="password" required minlength="10" maxlength="128" placeholder="10 or more characters"></label>
+<button id="submit">Sign in</button></form><button class="link" id="toggle">Create an account</button>
+{% if local %}<hr><p>Explore the local demo as</p><div class="line">{% for r in ['guest','staff','admin'] %}<button class="outline" data-demo="{{r}}">{{r|title}}</button>{% endfor %}</div>{% endif %}</div></section>
+{% endblock %}

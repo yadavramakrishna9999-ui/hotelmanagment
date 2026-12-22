@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{csrf}}"><title>Blissful Abodes · Goa</title>
+<link rel="stylesheet" href="/static/css/style.css"><script defer src="/static/js/script.js"></script></head>
+<body data-role="{{user.role if user else ''}}" data-today="{{now}}">
+<header><nav><a class="brand" href="/"><svg viewBox="0 0 48 44" width="43" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 30h42M9 35h30M17 40h14M12 27a12 12 0 0124 0M24 2v9M8 8l7 7M40 8l-7 7M1 20l8 2M47 20l-8 2M15 4l3 8M33 4l-3 8"/></svg>Blissful Abodes</a>
+<a href="/#rooms">Rooms</a>
+<a href="/stays">{{'Front desk' if user and user.role!='guest' else 'My stays'}}</a>
+{% if user and user.role=='admin' %}<a href="/manage">Manage</a>{% endif %}
+{% if user %}<button id="logout">{{user.name.split()[0][:14]}} · Sign out</button>{% else %}<a class="btn" href="/login">Sign in</a>{% endif %}</nav></header>
+<main>{% block main %}{% endblock %}</main>
+<footer>Blissful Abodes &nbsp; / &nbsp; Goa, India &nbsp; · &nbsp; {{'Local demo' if local else 'Demo property · No real reservations'}}{% if user %} · {{user.role|title}}{% endif %}</footer>
+<div id="toast" role="status" hidden></div>
+<dialog><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="content"></div></dialog>
+</body></html>

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block main %}
+<section class="hero"><small>GOA &nbsp; / &nbsp; INDIA</small><h1>Your coastal escape.</h1><p>Slow mornings, sea breezes and a room of your own.</p></section>
+<form id="search" class="panel">
+<label>Check-in<input required name="arrival" type="date" min="{{now}}" value="{{now}}"></label>
+<label>Check-out<input required name="departure" type="date" min="{{tomorrow}}" value="{{tomorrow}}"></label>
+<label>Guests<select name="guests">{% for i in range(1,9) %}<option value="{{i}}" {{'selected' if i==2}}>{{i}} guest{{'s' if i>1}}</option>{% endfor %}</select></label>
+<button>Check availability &nbsp; →</button></form>
+<section id="rooms" class="wrap"><small>STAY WITH US</small><div class="line"><h2>Rooms & suites</h2><span id="summary"></span></div><div class="grid" id="cards"></div></section>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block main %}
+<section class="wrap"><small>{{user.role|upper}} · {{now}}</small><div class="line"><h2>{{'My stays' if user.role=='guest' else 'Front desk'}}</h2><a class="btn" href="/">Find a room</a></div>
+{% if user.role != "guest" %}<section id="occupancy" aria-label="Current occupancy" aria-live="polite"><h3>Live occupancy</h3><div id="occupancy-cards">Loading room availability…</div><small id="occupancy-time"></small></section>{% endif %}<p id="stats"></p><label>Filter reservations<input type="search" id="filter" placeholder="Room, guest, reference or status"></label><div id="list"></div></section>
+{% endblock %}
