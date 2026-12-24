@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BlissfulAbodesDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesRooms",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesRooms/index/*",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesUsers",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesUsers/index/*",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesBookings",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesBookings/index/*",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesNotifications",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesNotifications/index/*",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesReviews",
+        "arn:aws:dynamodb:*:*:table/BlissfulAbodesReviews/index/*"
+      ]
+    },
+    {
+      "Sid": "BlissfulAbodesSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:GetTopicAttributes"
+      ],
+      "Resource": "arn:aws:sns:*:*:BlissfulAbodesBookingAlerts"
+    },
+    {
+      "Sid": "BlissfulAbodesCloudWatchLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:*:*:log-group:/blissful-abodes/*"
+    }
+  ]
+}

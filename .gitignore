@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Environment & Local Secrets
+.env
+*.pem
+*.key
+
+# Local demo runtime artifacts (optional - keep seed data out of prod commits)
+instance/*.tmp
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
